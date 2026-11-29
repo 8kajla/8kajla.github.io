@@ -1,0 +1,192 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Homeschool GPA Calculator (Weighted &amp; Unweighted) | Homeschool Records Studio</title>
+<meta name="description" content="Free in-browser homeschool high school GPA calculator: 4.0 scale with plus/minus, Honors, AP and dual enrollment weighting, yearly and cumulative GPA."><link rel="canonical" href="https://8kajla.github.io/homeschool-records-studio/"><meta property="og:type" content="website"><meta property="og:title" content="Free Homeschool GPA Calculator (Weighted &amp; Unweighted) | Homeschool Records Studio"><meta property="og:description" content="Free in-browser homeschool high school GPA calculator: 4.0 scale with plus/minus, Honors, AP and dual enrollment weighting, yearly and cumulative GPA."><meta property="og:url" content="https://8kajla.github.io/homeschool-records-studio/"><meta property="og:site_name" content="Homeschool Records Studio">
+<link rel="alternate" type="application/rss+xml" title="Homeschool Records Studio" href="https://8kajla.github.io/homeschool-records-studio/feed.xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+color:#1D2733;background:#FBF7EE}a{color:#1F3A5F}header{background:#1F3A5F;color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700}header span{color:#C8963E}
+main{max-width:900px;margin:0 auto;padding:20px}h1,h2,h3{font-family:Georgia,serif;color:#1F3A5F;line-height:1.25}
+h1{font-size:2rem;margin:.4em 0}.lead{font-size:1.1rem}.card{background:#fff;border:1px solid #e6dcc6;
+border-radius:10px;padding:18px;margin:18px 0}.gold{border-top:4px solid #C8963E}
+.btn{display:inline-block;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;
+font-weight:700;border:0;cursor:pointer;font-size:1rem;margin:4px 6px 4px 0}.btn.alt{background:#C8963E;color:#1D2733}
+.btn.ghost{background:#fff;color:#1F3A5F;border:1px solid #1F3A5F}
+.row{display:grid;grid-template-columns:80px 1fr 130px 70px 90px 32px;gap:6px;margin:6px 0;align-items:center}
+.row input,.row select,.bonus input{width:100%;padding:7px;border:1px solid #bdb3a0;border-radius:6px;font-size:16px;background:#fffdf7}
+.row .st{grid-column:1/-1;font-size:.85rem;margin-top:-4px;color:#4a5563}.row .st.w{color:#a33}
+.hdr{font-weight:700;font-size:.8rem;color:#4a5563}.x{background:none;border:0;font-size:1.2rem;cursor:pointer;color:#a33}
+.big{display:flex;gap:12px;flex-wrap:wrap}.big div{flex:1;min-width:150px;background:#1F3A5F;color:#fff;
+border-radius:10px;padding:14px;text-align:center}.big b{display:block;font-size:2.2rem;color:#C8963E}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid #e6dcc6;padding:6px;text-align:center}
+th{background:#1F3A5F;color:#fff}.bonus{display:flex;gap:10px;flex-wrap:wrap}.bonus label{flex:1;min-width:120px;font-size:.9rem}
+.pin{max-width:100%;width:340px;display:block;margin:10px auto;border-radius:8px}
+footer{text-align:center;font-size:.85rem;color:#4a5563;padding:30px 20px}
+ul.arts li{margin:6px 0}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr;padding:8px;background:#fff;border:1px solid #e6dcc6;border-radius:8px}
+.row .t{grid-column:1/-1}.hdr{display:none}h1{font-size:1.6rem}}
+</style></head><body>
+<header><a href="https://8kajla.github.io/homeschool-records-studio/">Homeschool Records <span>Studio</span></a></header>
+<main>
+<h1>Free Homeschool High School GPA Calculator</h1>
+<p class="lead">Type your student's courses and final grades. You get weighted and unweighted GPA for each year
+and all four years, right in your browser. Nothing is uploaded; courses are saved only on this device.</p>
+<div class="big"><div>Unweighted GPA<b id="uw">—</b></div><div>Weighted GPA<b id="wt">—</b></div>
+<div>Credits earned<b id="earned">0</b></div></div>
+<section class="card" id="calc">
+<div class="row hdr"><span>Grade</span><span>Course</span><span>Level</span><span>Credits</span><span>Final grade</span><span></span></div>
+<div id="rows"></div>
+<p><button class="btn" id="add" type="button">+ Add course</button>
+<button class="btn ghost" id="sample" type="button">Load sample student</button>
+<button class="btn ghost" id="clear" type="button">Clear</button></p>
+<h3>Weighted GPA bonus (edit to match your policy)</h3>
+<div class="bonus"><label>Honors bonus<input id="b-Honors" inputmode="decimal" value="0.5"></label><label>AP bonus<input id="b-AP" inputmode="decimal" value="1"></label><label>Dual Enrollment bonus<input id="b-DualEnrollment" inputmode="decimal" value="1"></label></div>
+<h3>Results by year</h3>
+<table><thead><tr><th>Year</th><th>Credits earned</th><th>GPA credits</th><th>Unweighted</th><th>Weighted</th></tr></thead>
+<tbody id="years"></tbody></table>
+</section>
+<section class="card"><h2>How this calculator works</h2>
+<ul><li>Final grade can be a percent (94), a letter (B+) or P for pass/fail. Leave it blank while a course is in progress.</li>
+<li>Each grade becomes points on the 4.0 scale below, multiplied by the course credits.</li>
+<li>Unweighted GPA = total points ÷ credits of graded courses.</li>
+<li>Weighted GPA adds a bonus to each passing grade by level (default Honors +0.5, AP +1.0, Dual Enrollment +1.0). Failing grades get no bonus.</li>
+<li>A failing grade counts in GPA but earns no credit. Pass/fail courses earn credit but are left out of GPA. In-progress courses are left out until graded.</li>
+<li>8th-grade courses taken for high school credit count with 9th grade.</li></ul>
+<details><summary>Grading scale used</summary><table><tr><th>Percent</th><th>Letter</th><th>Points</th></tr><tr><td>97+</td><td>A+</td><td>4.0</td></tr><tr><td>93+</td><td>A</td><td>4.0</td></tr><tr><td>90+</td><td>A-</td><td>3.7</td></tr><tr><td>87+</td><td>B+</td><td>3.3</td></tr><tr><td>83+</td><td>B</td><td>3.0</td></tr><tr><td>80+</td><td>B-</td><td>2.7</td></tr><tr><td>77+</td><td>C+</td><td>2.3</td></tr><tr><td>73+</td><td>C</td><td>2.0</td></tr><tr><td>70+</td><td>C-</td><td>1.7</td></tr><tr><td>67+</td><td>D+</td><td>1.3</td></tr><tr><td>63+</td><td>D</td><td>1.0</td></tr><tr><td>60+</td><td>D-</td><td>0.7</td></tr><tr><td>0+</td><td>F</td><td>0.0</td></tr></table></details>
+</section>
+<section class="card gold"><h2>Prefer a spreadsheet?</h2>
+<p>The same calculator as a free Google Sheets / Excel file, with an editable grading scale.</p>
+<a class="btn alt" href="https://kajlad.gumroad.com/l/free-gpa-calculator">Download the free GPA spreadsheet</a>
+<p>Need the full four years? The <strong>4-Year Homeschool High School Records System</strong> ($29) adds a
+course log, credit tracking, a printable transcript and more in one spreadsheet.</p>
+<a class="btn" href="https://kajlad.gumroad.com/l/homeschool-records">See the records system</a></section>
+<section class="card gold" id="signup"><h2>Get record-keeping tips by email</h2>
+<p>Short, practical notes on GPAs, credits and transcripts for homeschool high school. Unsubscribe any time.</p>
+<!-- {{KIT_FORM}} --><p><a class="btn alt" href="https://kajlad.gumroad.com/l/free-gpa-calculator">Get the free spreadsheet version</a></p></section>
+<section><h2>Guides</h2><ul class="arts"><li><a href="https://8kajla.github.io/homeschool-records-studio/articles/how-to-write-homeschool-course-descriptions/">How to Write Homeschool Course Descriptions (With an Example)</a></li><li><a href="https://8kajla.github.io/homeschool-records-studio/articles/how-to-award-homeschool-high-school-credit/">How to Award Homeschool High School Credit (Hours vs. Textbook)</a></li><li><a href="https://8kajla.github.io/homeschool-records-studio/articles/what-to-put-on-a-homeschool-transcript/">What to Put on a Homeschool High School Transcript</a></li><li><a href="https://8kajla.github.io/homeschool-records-studio/articles/how-to-calculate-homeschool-gpa/">How to Calculate a Homeschool High School GPA (Weighted and Unweighted)</a></li><li><a href="https://8kajla.github.io/homeschool-records-studio/articles/weighted-vs-unweighted-homeschool-gpa/">Weighted vs. Unweighted GPA for Homeschool Transcripts</a></li><li><a href="https://8kajla.github.io/homeschool-records-studio/articles/pass-fail-in-progress-failing-grades-gpa/">Pass/Fail, In-Progress and Failing Grades in a Homeschool GPA</a></li></ul></section>
+<script>
+var SCALE = [[0, "F", 0], [60, "D-", 0.7], [63, "D", 1.0], [67, "D+", 1.3], [70, "C-", 1.7], [73, "C", 2.0], [77, "C+", 2.3], [80, "B-", 2.7], [83, "B", 3.0], [87, "B+", 3.3], [90, "A-", 3.7], [93, "A", 4.0], [97, "A+", 4.0]];
+var DEFAULT_BONUS = {"Regular": 0, "Honors": 0.5, "AP": 1.0, "Dual Enrollment": 1.0};
+var NUM = /^-?(\d+\.?\d*|\.\d+)$/;
+function toNum(v) {
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  if (v === null || v === undefined) return null;
+  var s = String(v).trim();
+  return NUM.test(s) ? parseFloat(s) : null;
+}
+function letterFor(g) {
+  if (g === null || g === undefined) return "IP";
+  var n = null, s = "";
+  if (typeof g === "number") { n = g; } else {
+    s = String(g).trim();
+    if (s === "") return "IP";
+    if (s.charAt(s.length - 1) === "%" && NUM.test(s.slice(0, -1).trim())) n = parseFloat(s.slice(0, -1)) / 100;
+    else n = toNum(s);
+  }
+  if (n !== null) {
+    if (n < 0 || n > 100) return "INVALID";
+    var pct = n <= 1 ? n * 100 : n, L = "F";
+    for (var i = 0; i < SCALE.length; i++) if (pct >= SCALE[i][0]) L = SCALE[i][1];
+    return L;
+  }
+  return s.toUpperCase();
+}
+function pointsFor(L) {
+  for (var i = 0; i < SCALE.length; i++) if (SCALE[i][1] === L) return SCALE[i][2];
+  return null;
+}
+function blank(v) { return v === null || v === undefined || String(v).trim() === ""; }
+function compute(rows, bonus) {
+  var yrs = {}, tot = {earned: 0, gc: 0, up: 0, wp: 0}, status = [];
+  [9, 10, 11, 12].forEach(function (y) { yrs[y] = {earned: 0, gc: 0, up: 0, wp: 0}; });
+  rows.forEach(function (r) {
+    if (blank(r.title)) {
+      status.push(blank(r.grade) ? "" : "\u26a0 Add a course title"); return;
+    }
+    var cr = toNum(r.credits);
+    if (cr === null) { status.push("\u26a0 Enter credits (e.g. 1 or 0.5)"); return; }
+    var L = letterFor(r.grade);
+    if (L === "IP") { status.push("In progress: not in GPA yet"); return; }
+    var gn = toNum(r.gl), y = (gn !== null && gn >= 8 && gn <= 12) ? Math.floor(Math.max(9, gn)) : null;
+    var b = y ? [tot, yrs[y]] : [tot];
+    if (L === "P") {
+      status.push("Pass: earns credit, not in GPA");
+      b.forEach(function (x) { x.earned += cr; }); return;
+    }
+    var p = pointsFor(L);
+    if (p === null) { status.push("\u26a0 Grade not on the scale: use a %, a letter like B+, or P"); return; }
+    var bon = toNum(bonus[r.level]);
+    var w = p + (p > 0 && bon !== null ? bon : 0);
+    b.forEach(function (x) { x.gc += cr; x.up += p * cr; x.wp += w * cr; x.earned += p > 0 ? cr : 0; });
+    if (y === null) status.push("\u26a0 Counted in all years only: choose a grade level");
+    else if (p === 0) status.push("Counted in GPA: failing grade earns no credit");
+    else status.push("\u2713 Counted");
+  });
+  return {years: yrs, total: tot, status: status};
+}
+</script>
+<script>
+var KEY = "hrs-gpa-v1", LEVELS = Object.keys(DEFAULT_BONUS);
+var SAMPLE = [{"gl": 8, "title": "Algebra I", "level": "Regular", "credits": 1, "grade": "91"}, {"gl": 9, "title": "English 9", "level": "Regular", "credits": 1, "grade": "88"}, {"gl": 9, "title": "Geometry", "level": "Honors", "credits": 1, "grade": "A-"}, {"gl": 9, "title": "Biology with Lab", "level": "Regular", "credits": 1, "grade": "85"}, {"gl": 9, "title": "World History", "level": "Regular", "credits": 1, "grade": "B+"}, {"gl": 9, "title": "Spanish I", "level": "Regular", "credits": 1, "grade": "95"}, {"gl": 9, "title": "Physical Education", "level": "Regular", "credits": 0.5, "grade": "P"}, {"gl": 10, "title": "English 10", "level": "Honors", "credits": 1, "grade": "92"}, {"gl": 10, "title": "Algebra II", "level": "Regular", "credits": 1, "grade": "79"}, {"gl": 10, "title": "Chemistry with Lab", "level": "Regular", "credits": 1, "grade": "b"}, {"gl": 10, "title": "US History", "level": "AP", "credits": 1, "grade": "89"}, {"gl": 10, "title": "Spanish II", "level": "Regular", "credits": 1, "grade": "A"}, {"gl": 10, "title": "Art Studio", "level": "Regular", "credits": 0.5, "grade": "98"}, {"gl": 11, "title": "American Literature", "level": "Honors", "credits": 1, "grade": "94"}, {"gl": 11, "title": "Precalculus", "level": "Regular", "credits": 1, "grade": "86"}, {"gl": 11, "title": "Physics", "level": "Regular", "credits": 1, "grade": "B-"}, {"gl": 11, "title": "English Composition I (ENG 101)", "level": "Dual Enrollment", "credits": 1, "grade": "A"}, {"gl": 11, "title": "Personal Finance", "level": "Regular", "credits": 0.5, "grade": "90"}, {"gl": 12, "title": "British Literature", "level": "Regular", "credits": 1, "grade": ""}, {"gl": 12, "title": "Calculus", "level": "AP", "credits": 1, "grade": ""}];
+var rowsEl = document.getElementById("rows");
+function opt(v, label, sel) { return '<option value="' + v + '"' + (String(sel) === String(v) ? " selected" : "") + ">" + label + "</option>"; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+function addRow(r) {
+  r = r || {gl: 9, title: "", level: "Regular", credits: 1, grade: ""};
+  var d = document.createElement("div"); d.className = "row";
+  var gl = opt("", "Grade", r.gl) + opt(8, "8th (counts as 9)", r.gl) + opt(9, "9th", r.gl) + opt(10, "10th", r.gl) + opt(11, "11th", r.gl) + opt(12, "12th", r.gl);
+  var lv = LEVELS.map(function (l) { return opt(l, l, r.level); }).join("");
+  d.innerHTML = '<select aria-label="Grade level" class="gl">' + gl + '</select>' +
+    '<input class="t" aria-label="Course title" placeholder="Course title" value="' + esc(r.title) + '">' +
+    '<select aria-label="Level" class="lv">' + lv + '</select>' +
+    '<input aria-label="Credits" class="cr" inputmode="decimal" placeholder="Credits" value="' + esc(r.credits) + '">' +
+    '<input aria-label="Final grade" class="g" placeholder="94, B+, P" value="' + esc(r.grade) + '">' +
+    '<button class="x" title="Remove course" aria-label="Remove course">&times;</button><div class="st"></div>';
+  d.querySelector(".x").onclick = function () { d.remove(); update(); };
+  rowsEl.appendChild(d);
+}
+function readRows() {
+  return Array.prototype.map.call(rowsEl.querySelectorAll(".row"), function (d) {
+    return {gl: d.querySelector(".gl").value, title: d.querySelector(".t").value, level: d.querySelector(".lv").value,
+            credits: d.querySelector(".cr").value, grade: d.querySelector(".g").value};
+  });
+}
+function readBonus() {
+  var b = {};
+  LEVELS.forEach(function (l) { var el = document.getElementById("b-" + l.replace(/ /g, "")); b[l] = el ? el.value : DEFAULT_BONUS[l]; });
+  return b;
+}
+function gpa(sum, gc) { return gc > 0 ? (sum / gc).toFixed(2) : "\u2014"; }
+function cr(x) { return String(Math.round(x * 100) / 100); }
+function update() {
+  var rows = readRows(), bonus = readBonus(), res = compute(rows, bonus);
+  rowsEl.querySelectorAll(".row").forEach(function (d, i) {
+    var st = d.querySelector(".st"); st.textContent = res.status[i]; st.className = "st" + (res.status[i].charAt(0) === "\u26a0" ? " w" : "");
+  });
+  var t = res.total, html = "";
+  [9, 10, 11, 12].forEach(function (y) {
+    var x = res.years[y];
+    html += "<tr><td>Grade " + y + "</td><td>" + cr(x.earned) + "</td><td>" + cr(x.gc) + "</td><td>" + gpa(x.up, x.gc) + "</td><td>" + gpa(x.wp, x.gc) + "</td></tr>";
+  });
+  html += "<tr><th>All years</th><th>" + cr(t.earned) + "</th><th>" + cr(t.gc) + "</th><th>" + gpa(t.up, t.gc) + "</th><th>" + gpa(t.wp, t.gc) + "</th></tr>";
+  document.getElementById("years").innerHTML = html;
+  document.getElementById("uw").textContent = gpa(t.up, t.gc);
+  document.getElementById("wt").textContent = gpa(t.wp, t.gc);
+  document.getElementById("earned").textContent = cr(t.earned);
+  try { localStorage.setItem(KEY, JSON.stringify({rows: rows, bonus: bonus})); } catch (e) {}
+}
+function load(list) { rowsEl.innerHTML = ""; list.forEach(addRow); update(); }
+document.getElementById("calc").addEventListener("input", update);
+document.getElementById("calc").addEventListener("change", update);
+document.getElementById("add").onclick = function () { addRow(); update(); };
+document.getElementById("sample").onclick = function () { load(SAMPLE); };
+document.getElementById("clear").onclick = function () { if (confirm("Remove all courses?")) load([null]); };
+var saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+if (saved && saved.bonus) LEVELS.forEach(function (l) { var el = document.getElementById("b-" + l.replace(/ /g, "")); if (el && saved.bonus[l] !== undefined) el.value = saved.bonus[l]; });
+load(saved && saved.rows && saved.rows.length ? saved.rows : [null, null, null, null]);
+</script></main>
+<footer>Homeschool Records Studio · Tools and guides for homeschool high school records.<br>
+Calculations are a planning aid; families and the schools they apply to decide how GPAs are reported.<br>
+<a href="https://8kajla.github.io/homeschool-records-studio/">GPA calculator</a> · <a href="https://8kajla.github.io/homeschool-records-studio/feed.xml">RSS</a></footer>
+</body></html>

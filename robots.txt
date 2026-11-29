@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://8kajla.github.io/homeschool-records-studio/sitemap.xml
