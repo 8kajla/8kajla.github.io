@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Free Homeschool Transcript Maker (Printable, with GPA) | Homeschool Records Studio</title>
+<meta name="description" content="Free homeschool high school transcript maker: enter courses and grades, get credits and weighted and unweighted GPA, and print or save a finished transcript as PDF. Runs in your browser."><link rel="canonical" href="https://8kajla.github.io/homeschool-transcript-maker/"><meta property="og:type" content="website"><meta property="og:title" content="Free Homeschool Transcript Maker (Printable, with GPA) | Homeschool Records Studio"><meta property="og:description" content="Free homeschool high school transcript maker: enter courses and grades, get credits and weighted and unweighted GPA, and print or save a finished transcript as PDF. Runs in your browser."><meta property="og:url" content="https://8kajla.github.io/homeschool-transcript-maker/"><meta property="og:site_name" content="Homeschool Records Studio">
+<meta name="p:domain_verify" content="dd30b801e8b9c16eb6e497b9d6d3546a"/>
+<link rel="alternate" type="application/rss+xml" title="Homeschool Records Studio" href="https://8kajla.github.io/feed.xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+color:#1D2733;background:#FBF7EE}a{color:#1F3A5F}header{background:#1F3A5F;color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700}header span{color:#C8963E}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}header nav a{margin-right:16px;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:20px}h1,h2,h3{font-family:Georgia,serif;color:#1F3A5F;line-height:1.25}
+h1{font-size:2rem;margin:.4em 0}.lead{font-size:1.1rem}.card{background:#fff;border:1px solid #e6dcc6;
+border-radius:10px;padding:18px;margin:18px 0}.gold{border-top:4px solid #C8963E}
+.btn{display:inline-block;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;
+font-weight:700;border:0;cursor:pointer;font-size:1rem;margin:4px 6px 4px 0}.btn.alt{background:#C8963E;color:#1D2733}
+.btn.ghost{background:#fff;color:#1F3A5F;border:1px solid #1F3A5F}
+.row{display:grid;grid-template-columns:80px 1fr 130px 70px 90px 32px;gap:6px;margin:6px 0;align-items:center}
+.row input,.row select,.bonus input{width:100%;padding:7px;border:1px solid #bdb3a0;border-radius:6px;font-size:16px;background:#fffdf7}
+.row .st{grid-column:1/-1;font-size:.85rem;margin-top:-4px;color:#4a5563}.row .st.w{color:#a33}
+.hdr{font-weight:700;font-size:.8rem;color:#4a5563}.x{background:none;border:0;font-size:1.2rem;cursor:pointer;color:#a33}
+.big{display:flex;gap:12px;flex-wrap:wrap}.big div{flex:1;min-width:150px;background:#1F3A5F;color:#fff;
+border-radius:10px;padding:14px;text-align:center}.big b{display:block;font-size:2.2rem;color:#C8963E}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid #e6dcc6;padding:6px;text-align:center}
+th{background:#1F3A5F;color:#fff}.bonus{display:flex;gap:10px;flex-wrap:wrap}.bonus label{flex:1;min-width:120px;font-size:.9rem}
+.pin{max-width:100%;width:340px;display:block;margin:10px auto;border-radius:8px}
+footer{text-align:center;font-size:.85rem;color:#4a5563;padding:30px 20px}
+ul.arts li{margin:6px 0}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr;padding:8px;background:#fff;border:1px solid #e6dcc6;border-radius:8px}
+.row .t{grid-column:1/-1}.hdr{display:none}h1{font-size:1.6rem}}
+</style></head><body>
+<header><a href="https://8kajla.github.io/">Homeschool Records <span>Studio</span></a>
+<nav><a href="https://8kajla.github.io/">GPA calculator</a><a href="https://8kajla.github.io/homeschool-transcript-maker/">Transcript maker</a><a href="https://8kajla.github.io/homeschool-credit-calculator/">Credit calculator</a><a href="https://8kajla.github.io/free-printables/">Free printables</a><a href="https://8kajla.github.io/products/">Products</a></nav></header>
+<main><style>
+#transcript{background:#fff;color:#111;padding:28px;border:1px solid #ccc;font:13px/1.4 Georgia,serif}
+#transcript h2{text-align:center;margin:0;color:#111}.txsub{text-align:center;margin-bottom:12px;letter-spacing:1px}
+.txgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-bottom:12px}
+.txyears{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#transcript h3{font-size:13px;margin:6px 0 2px;color:#111}#transcript table{width:100%;border-collapse:collapse;font-size:12px}
+#transcript td,#transcript th{border:1px solid #999;padding:2px 5px;text-align:left}#transcript .tot td{font-weight:bold;background:#f3f3f3}
+.txsum{margin-top:12px}.txnote{margin-top:8px;font-size:11.5px}.txsign{margin-top:22px}
+.sl{display:flex;gap:40px;margin-top:30px}.sl span{flex:1;border-top:1px solid #111;padding-top:2px;font-size:11px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.info label{display:flex;flex-direction:column;font-size:14px}
+@media print{body>*:not(main){display:none}main>*:not(#txwrap){display:none!important}#txwrap>*:not(#transcript){display:none}
+#transcript{border:0;padding:0}@page{size:letter;margin:0.5in}}
+</style>
+<h1>Free Homeschool Transcript Maker</h1>
+<p class="lead">Fill in your school and student details and your courses, then print a finished high school transcript
+with credits and weighted and unweighted GPA worked out. It runs in your browser: nothing is uploaded, and your entries
+are saved only on this device. Courses are shared with our <a href="https://8kajla.github.io/">GPA calculator</a>.</p>
+<section class="card" id="info"><h2>1. School and student</h2><div class="info"><label>School name<input id="f-school" placeholder="Maple Lane Home School"></label><label>School address<input id="f-address" placeholder="Street, city, state, ZIP"></label><label>Phone / email<input id="f-contact" placeholder=""></label><label>Parent or administrator<input id="f-admin" placeholder=""></label><label>Student's full legal name<input id="f-student" placeholder=""></label><label>Date of birth<input id="f-dob" placeholder=""></label><label>Dates attended<input id="f-attended" placeholder="e.g. August 2023 to May 2027"></label><label>Graduation date (or expected)<input id="f-grad" placeholder=""></label><label>Notes (optional)<input id="f-notes" placeholder="e.g. English Composition I taken at a community college; transcript available"></label></div></section>
+<section class="card" id="calc"><h2>2. Courses and grades</h2>
+<div class="row hdr"><span>Grade</span><span>Course</span><span>Level</span><span>Credits</span><span>Final grade</span><span></span></div>
+<div id="rows"></div>
+<p><button class="btn" id="add" type="button">+ Add course</button>
+<button class="btn ghost" id="sample" type="button">Load sample student</button>
+<button class="btn ghost" id="clear" type="button">Clear</button></p>
+<h3>Weighted GPA bonus (edit to match your policy)</h3><div class="bonus"><label>Honors bonus<input id="b-Honors" inputmode="decimal" value="0.5"></label><label>Advanced bonus<input id="b-Advanced" inputmode="decimal" value="1"></label><label>Dual Enrollment bonus<input id="b-DualEnrollment" inputmode="decimal" value="1"></label></div>
+<div class="big"><div>Unweighted GPA<b id="uw">—</b></div><div>Weighted GPA<b id="wt">—</b></div><div>Credits earned<b id="earned">0</b></div></div>
+<details><summary>Results by year</summary><table><thead><tr><th>Year</th><th>Credits earned</th><th>GPA credits</th><th>Unweighted</th><th>Weighted</th></tr></thead>
+<tbody id="years"></tbody></table></details>
+</section>
+<section class="card"><h2>3. Make the transcript</h2>
+<p>Final grade can be a percent (94), a letter (B+) or P for pass/fail; leave it blank for a course in progress.
+Check each college's homeschool admissions page and your state's rules for anything else they ask for.</p>
+<button class="btn" id="mk" type="button">Show transcript</button> <button class="btn alt" id="pr" type="button">Print or save as PDF</button></section>
+<section id="txwrap" hidden><div id="transcript"></div></section>
+<section class="card gold"><h2>Want the transcript, course log and hours in one file?</h2>
+<p>The <a href="https://kajlad.gumroad.com/l/homeschool-records">4-Year Homeschool High School Records System</a> ($29, Google Sheets or Excel) keeps four years
+of courses, hours, credits and grades and builds this transcript from them, with an editable grading scale.
+Need course descriptions too? See the <a href="https://kajlad.gumroad.com/l/course-descriptions">Course Description Pack</a> ($14).</p>
+<a class="btn" href="https://kajlad.gumroad.com/l/homeschool-records">See the records system</a> <a class="btn alt" href="https://8kajla.github.io/articles/homeschool-transcript-example/">See a transcript example</a></section>
+<section class="card gold" id="signup"><h2>Get record-keeping tips by email</h2>
+<p>Short, practical notes on GPAs, credits and transcripts for homeschool high school. Unsubscribe any time.</p>
+<script async data-uid="f6213f2023" src="https://deepak-76.kit.com/f6213f2023/index.js"></script></section>
+<script>
+var SCALE = [[0, "F", 0], [60, "D-", 0.7], [63, "D", 1.0], [67, "D+", 1.3], [70, "C-", 1.7], [73, "C", 2.0], [77, "C+", 2.3], [80, "B-", 2.7], [83, "B", 3.0], [87, "B+", 3.3], [90, "A-", 3.7], [93, "A", 4.0], [97, "A+", 4.0]];
+var DEFAULT_BONUS = {"Regular": 0, "Honors": 0.5, "Advanced": 1.0, "Dual Enrollment": 1.0};
+var NUM = /^-?(\d+\.?\d*|\.\d+)$/;
+function toNum(v) {
+  if (typeof v === "number") return isFinite(v) ? v : null;
+  if (v === null || v === undefined) return null;
+  var s = String(v).trim();
+  return NUM.test(s) ? parseFloat(s) : null;
+}
+function letterFor(g) {
+  if (g === null || g === undefined) return "IP";
+  var n = null, s = "";
+  if (typeof g === "number") { n = g; } else {
+    s = String(g).trim();
+    if (s === "") return "IP";
+    if (s.charAt(s.length - 1) === "%" && NUM.test(s.slice(0, -1).trim())) n = parseFloat(s.slice(0, -1)) / 100;
+    else n = toNum(s);
+  }
+  if (n !== null) {
+    if (n < 0 || n > 100) return "INVALID";
+    var pct = n <= 1 ? n * 100 : n, L = "F";
+    for (var i = 0; i < SCALE.length; i++) if (pct >= SCALE[i][0]) L = SCALE[i][1];
+    return L;
+  }
+  return s.toUpperCase();
+}
+function pointsFor(L) {
+  for (var i = 0; i < SCALE.length; i++) if (SCALE[i][1] === L) return SCALE[i][2];
+  return null;
+}
+function blank(v) { return v === null || v === undefined || String(v).trim() === ""; }
+function compute(rows, bonus) {
+  var yrs = {}, tot = {earned: 0, gc: 0, up: 0, wp: 0}, status = [];
+  [9, 10, 11, 12].forEach(function (y) { yrs[y] = {earned: 0, gc: 0, up: 0, wp: 0}; });
+  rows.forEach(function (r) {
+    if (blank(r.title)) {
+      status.push(blank(r.grade) ? "" : "\u26a0 Add a course title"); return;
+    }
+    var cr = toNum(r.credits);
+    if (cr === null) { status.push("\u26a0 Enter credits (e.g. 1 or 0.5)"); return; }
+    var L = letterFor(r.grade);
+    if (L === "IP") { status.push("In progress: not in GPA yet"); return; }
+    var gn = toNum(r.gl), y = (gn !== null && gn >= 8 && gn <= 12) ? Math.floor(Math.max(9, gn)) : null;
+    var b = y ? [tot, yrs[y]] : [tot];
+    if (L === "P") {
+      status.push("Pass: earns credit, not in GPA");
+      b.forEach(function (x) { x.earned += cr; }); return;
+    }
+    var p = pointsFor(L);
+    if (p === null) { status.push("\u26a0 Grade not on the scale: use a %, a letter like B+, or P"); return; }
+    var bon = toNum(bonus[r.level]);
+    var w = p + (p > 0 && bon !== null ? bon : 0);
+    b.forEach(function (x) { x.gc += cr; x.up += p * cr; x.wp += w * cr; x.earned += p > 0 ? cr : 0; });
+    if (y === null) status.push("\u26a0 Counted in all years only: choose a grade level");
+    else if (p === 0) status.push("Counted in GPA: failing grade earns no credit");
+    else status.push("\u2713 Counted");
+  });
+  return {years: yrs, total: tot, status: status};
+}
+</script>
+<script>
+var KEY = "hrs-gpa-v1", LEVELS = Object.keys(DEFAULT_BONUS);
+var SAMPLE = [{"gl": 8, "title": "Algebra I", "level": "Regular", "credits": 1, "grade": "91"}, {"gl": 9, "title": "English 9", "level": "Regular", "credits": 1, "grade": "88"}, {"gl": 9, "title": "Geometry", "level": "Honors", "credits": 1, "grade": "A-"}, {"gl": 9, "title": "Biology with Lab", "level": "Regular", "credits": 1, "grade": "85"}, {"gl": 9, "title": "World History", "level": "Regular", "credits": 1, "grade": "B+"}, {"gl": 9, "title": "Spanish I", "level": "Regular", "credits": 1, "grade": "95"}, {"gl": 9, "title": "Physical Education", "level": "Regular", "credits": 0.5, "grade": "P"}, {"gl": 10, "title": "English 10", "level": "Honors", "credits": 1, "grade": "92"}, {"gl": 10, "title": "Algebra II", "level": "Regular", "credits": 1, "grade": "79"}, {"gl": 10, "title": "Chemistry with Lab", "level": "Regular", "credits": 1, "grade": "b"}, {"gl": 10, "title": "US History", "level": "Advanced", "credits": 1, "grade": "89"}, {"gl": 10, "title": "Spanish II", "level": "Regular", "credits": 1, "grade": "A"}, {"gl": 10, "title": "Art Studio", "level": "Regular", "credits": 0.5, "grade": "98"}, {"gl": 11, "title": "American Literature", "level": "Honors", "credits": 1, "grade": "94"}, {"gl": 11, "title": "Precalculus", "level": "Regular", "credits": 1, "grade": "86"}, {"gl": 11, "title": "Physics", "level": "Regular", "credits": 1, "grade": "B-"}, {"gl": 11, "title": "English Composition I (ENG 101)", "level": "Dual Enrollment", "credits": 1, "grade": "A"}, {"gl": 11, "title": "Personal Finance", "level": "Regular", "credits": 0.5, "grade": "90"}, {"gl": 12, "title": "British Literature", "level": "Regular", "credits": 1, "grade": ""}, {"gl": 12, "title": "Calculus", "level": "Advanced", "credits": 1, "grade": ""}];
+var rowsEl = document.getElementById("rows");
+function opt(v, label, sel) { return '<option value="' + v + '"' + (String(sel) === String(v) ? " selected" : "") + ">" + label + "</option>"; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+function addRow(r) {
+  r = r || {gl: 9, title: "", level: "Regular", credits: 1, grade: ""};
+  var d = document.createElement("div"); d.className = "row";
+  var gl = opt("", "Grade", r.gl) + opt(8, "8th (counts as 9)", r.gl) + opt(9, "9th", r.gl) + opt(10, "10th", r.gl) + opt(11, "11th", r.gl) + opt(12, "12th", r.gl);
+  var lv = LEVELS.map(function (l) { return opt(l, l, r.level); }).join("");
+  d.innerHTML = '<select aria-label="Grade level" class="gl">' + gl + '</select>' +
+    '<input class="t" aria-label="Course title" placeholder="Course title" value="' + esc(r.title) + '">' +
+    '<select aria-label="Level" class="lv">' + lv + '</select>' +
+    '<input aria-label="Credits" class="cr" inputmode="decimal" placeholder="Credits" value="' + esc(r.credits) + '">' +
+    '<input aria-label="Final grade" class="g" placeholder="94, B+, P" value="' + esc(r.grade) + '">' +
+    '<button class="x" title="Remove course" aria-label="Remove course">&times;</button><div class="st"></div>';
+  d.querySelector(".x").onclick = function () { d.remove(); update(); };
+  rowsEl.appendChild(d);
+}
+function readRows() {
+  return Array.prototype.map.call(rowsEl.querySelectorAll(".row"), function (d) {
+    return {gl: d.querySelector(".gl").value, title: d.querySelector(".t").value, level: d.querySelector(".lv").value,
+            credits: d.querySelector(".cr").value, grade: d.querySelector(".g").value};
+  });
+}
+function readBonus() {
+  var b = {};
+  LEVELS.forEach(function (l) { var el = document.getElementById("b-" + l.replace(/ /g, "")); b[l] = el ? el.value : DEFAULT_BONUS[l]; });
+  return b;
+}
+function gpa(sum, gc) { return gc > 0 ? (sum / gc).toFixed(2) : "\u2014"; }
+function cr(x) { return String(Math.round(x * 100) / 100); }
+function update() {
+  var rows = readRows(), bonus = readBonus(), res = compute(rows, bonus);
+  rowsEl.querySelectorAll(".row").forEach(function (d, i) {
+    var st = d.querySelector(".st"); st.textContent = res.status[i]; st.className = "st" + (res.status[i].charAt(0) === "\u26a0" ? " w" : "");
+  });
+  var t = res.total, html = "";
+  [9, 10, 11, 12].forEach(function (y) {
+    var x = res.years[y];
+    html += "<tr><td>Grade " + y + "</td><td>" + cr(x.earned) + "</td><td>" + cr(x.gc) + "</td><td>" + gpa(x.up, x.gc) + "</td><td>" + gpa(x.wp, x.gc) + "</td></tr>";
+  });
+  html += "<tr><th>All years</th><th>" + cr(t.earned) + "</th><th>" + cr(t.gc) + "</th><th>" + gpa(t.up, t.gc) + "</th><th>" + gpa(t.wp, t.gc) + "</th></tr>";
+  document.getElementById("years").innerHTML = html;
+  document.getElementById("uw").textContent = gpa(t.up, t.gc);
+  document.getElementById("wt").textContent = gpa(t.wp, t.gc);
+  document.getElementById("earned").textContent = cr(t.earned);
+  try { localStorage.setItem(KEY, JSON.stringify({rows: rows, bonus: bonus})); } catch (e) {}
+}
+function load(list) { rowsEl.innerHTML = ""; list.forEach(addRow); update(); }
+document.getElementById("calc").addEventListener("input", update);
+document.getElementById("calc").addEventListener("change", update);
+document.getElementById("add").onclick = function () { addRow(); update(); };
+document.getElementById("sample").onclick = function () { load(SAMPLE); };
+document.getElementById("clear").onclick = function () { if (confirm("Remove all courses?")) load([null]); };
+var saved = null;
+try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+// Older saves used the level key "AP"; it is now "Advanced".
+if (saved && saved.rows) saved.rows.forEach(function (r) { if (r && r.level === "AP") r.level = "Advanced"; });
+if (saved && saved.bonus && saved.bonus.AP !== undefined && saved.bonus.Advanced === undefined) saved.bonus.Advanced = saved.bonus.AP;
+if (saved && saved.bonus) LEVELS.forEach(function (l) { var el = document.getElementById("b-" + l.replace(/ /g, "")); if (el && saved.bonus[l] !== undefined) el.value = saved.bonus[l]; });
+load(saved && saved.rows && saved.rows.length ? saved.rows : [null, null, null, null]);
+</script>
+<script>
+var TXK = "hrs-tx-info";
+var FIELDS = ["school", "address", "contact", "admin", "student", "dob", "attended", "grad", "notes"];
+function txSave() { var o = {}; FIELDS.forEach(function (f) { o[f] = document.getElementById("f-" + f).value; }); try { localStorage.setItem(TXK, JSON.stringify(o)); } catch (e) {} return o; }
+(function () { var o = null; try { o = JSON.parse(localStorage.getItem(TXK) || "null"); } catch (e) {}
+  if (o) FIELDS.forEach(function (f) { if (o[f] !== undefined) document.getElementById("f-" + f).value = o[f]; }); })();
+document.getElementById("info").addEventListener("input", txSave);
+function shown(g) { var L = letterFor(g); return L === "IP" ? "In progress" : L === "INVALID" ? "?" : L; }
+function buildTx() {
+  var o = txSave(), rows = readRows(), bonus = readBonus(), res = compute(rows, bonus), h = "";
+  var line = function (k, v) { return v ? "<div><b>" + k + ":</b> " + esc(v) + "</div>" : ""; };
+  h += "<h2>" + esc(o.school || "Home School") + "</h2><div class=txsub>Official High School Transcript</div>";
+  h += "<div class=txgrid><div>" + line("Student", o.student) + line("Date of birth", o.dob) + line("Dates attended", o.attended) + line("Graduation date", o.grad) +
+       "</div><div>" + line("Address", o.address) + line("Administrator", o.admin) + line("Contact", o.contact) + "</div></div>";
+  h += "<div class=txyears>";
+  [8, 9, 10, 11, 12].forEach(function (y) {
+    var list = rows.filter(function (r) { return String(r.gl) === String(y) && !blank(r.title); });
+    if (!list.length) return;
+    h += "<div class=txy><h3>Grade " + y + (y === 8 ? " (high school credit, counted with grade 9)" : "") + "</h3><table><tr><th>Course</th><th>Level</th><th>Credit</th><th>Grade</th></tr>";
+    list.forEach(function (r) { h += "<tr><td>" + esc(r.title) + "</td><td>" + esc(r.level === "Regular" ? "" : r.level) + "</td><td>" + esc(r.credits) + "</td><td>" + shown(r.grade) + "</td></tr>"; });
+    if (y >= 9) { var x = res.years[y]; h += "<tr class=tot><td colspan=2>Year credits " + cr(x.earned) + "</td><td colspan=2>GPA " + gpa(x.up, x.gc) + " / " + gpa(x.wp, x.gc) + " w</td></tr>"; }
+    h += "</table></div>";
+  });
+  h += "</div>";
+  var t = res.total;
+  h += "<table class=txsum><tr><th>Total credits earned</th><th>Cumulative GPA (unweighted)</th><th>Cumulative GPA (weighted)</th></tr><tr><td>" +
+       cr(t.earned) + "</td><td>" + gpa(t.up, t.gc) + "</td><td>" + gpa(t.wp, t.gc) + "</td></tr></table>";
+  var sc = SCALE.slice().reverse().map(function (s) { return s[1] + " " + s[0] + "+ = " + s[2].toFixed(1); }).join(" · ");
+  var bn = LEVELS.filter(function (l) { return toNum(bonus[l]); }).map(function (l) { return l + " +" + bonus[l]; }).join(", ");
+  h += "<div class=txnote><b>Grading scale (percent, 4.0 points):</b> " + sc + ". P = pass (credit, not in GPA).</div>";
+  h += "<div class=txnote><b>Weighted GPA:</b> adds " + (bn || "no bonus") + " to passing grades. GPA = grade points × credits ÷ credits of graded courses.</div>";
+  if (o.notes) h += "<div class=txnote><b>Notes:</b> " + esc(o.notes) + "</div>";
+  h += "<div class=txsign>I certify that this is an accurate record of the student's high school work.<div class=sl><span>Signature</span><span>Date</span></div></div>";
+  document.getElementById("transcript").innerHTML = h;
+  document.getElementById("txwrap").hidden = false;
+  document.getElementById("txwrap").scrollIntoView();
+}
+document.getElementById("mk").onclick = buildTx;
+document.getElementById("pr").onclick = function () { buildTx(); window.print(); };
+</script></main>
+<footer>Homeschool Records Studio · Tools and guides for homeschool high school records.<br>
+Calculations are a planning aid; families and the schools they apply to decide how GPAs are reported.<br>
+<a href="https://8kajla.github.io/">GPA calculator</a> · <a href="https://8kajla.github.io/products/">Products</a> · <a href="https://8kajla.github.io/feed.xml">RSS</a></footer>
+</body></html>
