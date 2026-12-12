@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Homeschool High School Credit Calculator: Hours to Credits | Homeschool Records Studio</title>
+<meta name="description" content="Free homeschool high school credit calculator: convert logged hours into credits with your own hours-per-credit rule (120, 150 or 180) and rounding. Runs in your browser."><link rel="canonical" href="https://8kajla.github.io/homeschool-credit-calculator/"><meta property="og:type" content="website"><meta property="og:title" content="Homeschool High School Credit Calculator: Hours to Credits | Homeschool Records Studio"><meta property="og:description" content="Free homeschool high school credit calculator: convert logged hours into credits with your own hours-per-credit rule (120, 150 or 180) and rounding. Runs in your browser."><meta property="og:url" content="https://8kajla.github.io/homeschool-credit-calculator/"><meta property="og:site_name" content="Homeschool Records Studio">
+<meta name="p:domain_verify" content="dd30b801e8b9c16eb6e497b9d6d3546a"/>
+<link rel="alternate" type="application/rss+xml" title="Homeschool Records Studio" href="https://8kajla.github.io/feed.xml">
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+color:#1D2733;background:#FBF7EE}a{color:#1F3A5F}header{background:#1F3A5F;color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700}header span{color:#C8963E}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}header nav a{margin-right:16px;text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:20px}h1,h2,h3{font-family:Georgia,serif;color:#1F3A5F;line-height:1.25}
+h1{font-size:2rem;margin:.4em 0}.lead{font-size:1.1rem}.card{background:#fff;border:1px solid #e6dcc6;
+border-radius:10px;padding:18px;margin:18px 0}.gold{border-top:4px solid #C8963E}
+.btn{display:inline-block;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;
+font-weight:700;border:0;cursor:pointer;font-size:1rem;margin:4px 6px 4px 0}.btn.alt{background:#C8963E;color:#1D2733}
+.btn.ghost{background:#fff;color:#1F3A5F;border:1px solid #1F3A5F}
+.row{display:grid;grid-template-columns:80px 1fr 130px 70px 90px 32px;gap:6px;margin:6px 0;align-items:center}
+.row input,.row select,.bonus input{width:100%;padding:7px;border:1px solid #bdb3a0;border-radius:6px;font-size:16px;background:#fffdf7}
+.row .st{grid-column:1/-1;font-size:.85rem;margin-top:-4px;color:#4a5563}.row .st.w{color:#a33}
+.hdr{font-weight:700;font-size:.8rem;color:#4a5563}.x{background:none;border:0;font-size:1.2rem;cursor:pointer;color:#a33}
+.big{display:flex;gap:12px;flex-wrap:wrap}.big div{flex:1;min-width:150px;background:#1F3A5F;color:#fff;
+border-radius:10px;padding:14px;text-align:center}.big b{display:block;font-size:2.2rem;color:#C8963E}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid #e6dcc6;padding:6px;text-align:center}
+th{background:#1F3A5F;color:#fff}.bonus{display:flex;gap:10px;flex-wrap:wrap}.bonus label{flex:1;min-width:120px;font-size:.9rem}
+.pin{max-width:100%;width:340px;display:block;margin:10px auto;border-radius:8px}
+footer{text-align:center;font-size:.85rem;color:#4a5563;padding:30px 20px}
+ul.arts li{margin:6px 0}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr;padding:8px;background:#fff;border:1px solid #e6dcc6;border-radius:8px}
+.row .t{grid-column:1/-1}.hdr{display:none}h1{font-size:1.6rem}}
+</style></head><body>
+<header><a href="https://8kajla.github.io/">Homeschool Records <span>Studio</span></a>
+<nav><a href="https://8kajla.github.io/">GPA calculator</a><a href="https://8kajla.github.io/homeschool-credit-calculator/">Credit calculator</a><a href="https://8kajla.github.io/free-printables/">Free printables</a><a href="https://8kajla.github.io/products/">Products</a></nav></header>
+<main>
+<h1>Homeschool High School Credit Calculator (Hours to Credits)</h1>
+<p class="lead">Type the hours your student logged for each course. You get the credits for each course and the total,
+using your own hours-per-credit rule. It runs in your browser; courses are saved only on this device.</p>
+<section class="card" id="cc">
+<p><label>Hours per 1.0 credit <select id="hpc"><option>120</option><option>135</option><option selected>150</option>
+<option>160</option><option>180</option></select></label>
+<label style="margin-left:16px">Round credits to the nearest <select id="step"><option>0.25</option><option selected>0.5</option>
+<option>1</option></select></label></p>
+<table><thead><tr><th>Course</th><th>Hours logged</th><th>Exact credits</th><th>Credits awarded</th><th></th></tr></thead>
+<tbody id="crows"></tbody><tfoot><tr><th>Total</th><th id="th">0</th><th></th><th id="tc">0</th><th></th></tr></tfoot></table>
+<p><button class="btn" id="cadd" type="button">+ Add course</button>
+<button class="btn ghost" id="csample" type="button">Load example</button>
+<button class="btn ghost" id="cclear" type="button">Clear</button></p>
+</section>
+<section class="card"><h2>How it works</h2>
+<ul><li>Exact credits = hours logged ÷ hours per credit. Credits awarded = exact credits rounded to the nearest step you chose.</li>
+<li>120 hours is the traditional unit; 150 is a common choice; some families use 180 for lab sciences. There is no single
+national rule, so check your state's homeschool requirements and choose one rule for all four years.</li>
+<li>Count lessons, reading, labs, practice, projects and study for the course. Log hours weekly so the total is easy to defend.</li>
+<li>You can also award credit by completing a full high school level course instead of counting hours. See
+<a href="https://8kajla.github.io/articles/how-to-award-homeschool-high-school-credit/">how to award homeschool high school credit</a>.</li></ul>
+</section>
+<section class="card gold"><h2>Keep the hours and the credits together</h2>
+<p>Print the <a href="https://8kajla.github.io/free-homeschool-hours-log/">free homeschool hours log</a> to record hours each week.
+The <a href="https://kajlad.gumroad.com/l/homeschool-records">4-Year Homeschool High School Records System</a> ($29, Google Sheets or Excel) uses this same rule:
+log hours and it fills in credits, GPA and the transcript.</p>
+<a class="btn" href="https://kajlad.gumroad.com/l/homeschool-records">See the records system</a> <a class="btn alt" href="https://8kajla.github.io/">Open the GPA calculator</a></section>
+<section class="card gold" id="signup"><h2>Get record-keeping tips by email</h2>
+<p>Short, practical notes on GPAs, credits and transcripts for homeschool high school. Unsubscribe any time.</p>
+<script async data-uid="f6213f2023" src="https://deepak-76.kit.com/f6213f2023/index.js"></script></section>
+<script>
+(function(){
+const K="cc-rows", R=document.getElementById("crows"), hpc=document.getElementById("hpc"), st=document.getElementById("step");
+let rows=JSON.parse(localStorage.getItem(K)||"null")||[["",""]];
+const S=JSON.parse(localStorage.getItem(K+"-s")||"null"); if(S){hpc.value=S[0];st.value=S[1];}
+function fmt(x){return (Math.round(x*100)/100).toString();}
+function draw(){
+  R.innerHTML=""; let th=0,tc=0; const h=+hpc.value, sp=+st.value;
+  rows.forEach((r,i)=>{
+    const hrs=parseFloat(r[1]); const ok=isFinite(hrs)&&hrs>=0;
+    const ex=ok?hrs/h:null, aw=ok?Math.round(hrs/h/sp)*sp:null;
+    if(ok){th+=hrs;tc+=aw;}
+    const tr=document.createElement("tr");
+    tr.innerHTML='<td><input aria-label="Course"></td><td><input aria-label="Hours" inputmode="decimal"></td>'+
+      '<td>'+(ok?fmt(ex):"")+'</td><td><b>'+(ok?fmt(aw):"")+'</b></td><td><button class="btn ghost" type="button" aria-label="Remove">×</button></td>';
+    const [a,b]=tr.querySelectorAll("input"); a.value=r[0]; b.value=r[1];
+    a.onchange=()=>{r[0]=a.value;save();}; b.onchange=()=>{r[1]=b.value;save();draw();};
+    tr.querySelector("button").onclick=()=>{rows.splice(i,1);if(!rows.length)rows=[["",""]];save();draw();};
+    R.appendChild(tr);
+  });
+  document.getElementById("th").textContent=fmt(th); document.getElementById("tc").textContent=fmt(tc);
+}
+function save(){localStorage.setItem(K,JSON.stringify(rows));localStorage.setItem(K+"-s",JSON.stringify([hpc.value,st.value]));}
+hpc.onchange=st.onchange=()=>{save();draw();};
+document.getElementById("cadd").onclick=()=>{rows.push(["",""]);save();draw();};
+document.getElementById("cclear").onclick=()=>{rows=[["",""]];save();draw();};
+document.getElementById("csample").onclick=()=>{rows=[["English 9","162"],["Algebra I","148.5"],["Biology with Lab","176"],["World History","131"],["Art I","70"]];save();draw();};
+draw();
+})();
+</script></main>
+<footer>Homeschool Records Studio · Tools and guides for homeschool high school records.<br>
+Calculations are a planning aid; families and the schools they apply to decide how GPAs are reported.<br>
+<a href="https://8kajla.github.io/">GPA calculator</a> · <a href="https://8kajla.github.io/products/">Products</a> · <a href="https://8kajla.github.io/feed.xml">RSS</a></footer>
+</body></html>
