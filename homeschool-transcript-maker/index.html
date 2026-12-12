@@ -55,7 +55,7 @@ are saved only on this device. Courses are shared with our <a href="https://8kaj
 <button class="btn ghost" id="sample" type="button">Load sample student</button>
 <button class="btn ghost" id="clear" type="button">Clear</button></p>
 <h3>Weighted GPA bonus (edit to match your policy)</h3><div class="bonus"><label>Honors bonus<input id="b-Honors" inputmode="decimal" value="0.5"></label><label>Advanced bonus<input id="b-Advanced" inputmode="decimal" value="1"></label><label>Dual Enrollment bonus<input id="b-DualEnrollment" inputmode="decimal" value="1"></label></div>
-<div class="big"><div>Unweighted GPA<b id="uw">—</b></div><div>Weighted GPA<b id="wt">—</b></div><div>Credits earned<b id="earned">0</b></div></div>
+<div class="big"><div>Unweighted GPA<b id="uw">—</b></div><div>Weighted GPA<b id="wt">—</b></div><div>Credits earned<b id="earned">0</b></div><div>Core GPA (estimate)<b id="core">—</b></div></div>
 <details><summary>Results by year</summary><table><thead><tr><th>Year</th><th>Credits earned</th><th>GPA credits</th><th>Unweighted</th><th>Weighted</th></tr></thead>
 <tbody id="years"></tbody></table></details>
 </section>
@@ -76,6 +76,7 @@ Need course descriptions too? See the <a href="https://kajlad.gumroad.com/l/cour
 var SCALE = [[0, "F", 0], [60, "D-", 0.7], [63, "D", 1.0], [67, "D+", 1.3], [70, "C-", 1.7], [73, "C", 2.0], [77, "C+", 2.3], [80, "B-", 2.7], [83, "B", 3.0], [87, "B+", 3.3], [90, "A-", 3.7], [93, "A", 4.0], [97, "A+", 4.0]];
 var DEFAULT_BONUS = {"Regular": 0, "Honors": 0.5, "Advanced": 1.0, "Dual Enrollment": 1.0};
 var NUM = /^-?(\d+\.?\d*|\.\d+)$/;
+var CORE = /\b(english|literature|composition|writing|rhetoric|algebra|geometry|calculus|precalculus|pre-calculus|trigonometry|statistics|math|mathematics|biology|chemistry|physics|science|anatomy|physiology|astronomy|history|government|civics|economics|geography|social studies|spanish|french|latin|german|chinese|mandarin|japanese|italian|greek|arabic|russian|portuguese|american sign language|asl)\b/i;
 function toNum(v) {
   if (typeof v === "number") return isFinite(v) ? v : null;
   if (v === null || v === undefined) return null;
@@ -126,6 +127,7 @@ function compute(rows, bonus) {
     var bon = toNum(bonus[r.level]);
     var w = p + (p > 0 && bon !== null ? bon : 0);
     b.forEach(function (x) { x.gc += cr; x.up += p * cr; x.wp += w * cr; x.earned += p > 0 ? cr : 0; });
+    if (CORE.test(String(r.title))) { tot.cgc = (tot.cgc || 0) + cr; tot.cup = (tot.cup || 0) + p * cr; }
     if (y === null) status.push("\u26a0 Counted in all years only: choose a grade level");
     else if (p === 0) status.push("Counted in GPA: failing grade earns no credit");
     else status.push("\u2713 Counted");
@@ -181,6 +183,7 @@ function update() {
   document.getElementById("uw").textContent = gpa(t.up, t.gc);
   document.getElementById("wt").textContent = gpa(t.wp, t.gc);
   document.getElementById("earned").textContent = cr(t.earned);
+  var ce = document.getElementById("core"); if (ce) ce.textContent = gpa(t.cup || 0, t.cgc || 0);
   try { localStorage.setItem(KEY, JSON.stringify({rows: rows, bonus: bonus})); } catch (e) {}
 }
 function load(list) { rowsEl.innerHTML = ""; list.forEach(addRow); update(); }
