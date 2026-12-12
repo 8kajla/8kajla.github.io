@@ -217,7 +217,7 @@ function buildTx() {
     if (!list.length) return;
     h += "<div class=txy><h3>Grade " + y + (y === 8 ? " (high school credit, counted with grade 9)" : "") + "</h3><table><tr><th>Course</th><th>Level</th><th>Credit</th><th>Grade</th></tr>";
     list.forEach(function (r) { h += "<tr><td>" + esc(r.title) + "</td><td>" + esc(r.level === "Regular" ? "" : r.level) + "</td><td>" + esc(r.credits) + "</td><td>" + shown(r.grade) + "</td></tr>"; });
-    if (y >= 9) { var x = res.years[y]; h += "<tr class=tot><td colspan=2>Year credits " + cr(x.earned) + "</td><td colspan=2>GPA " + gpa(x.up, x.gc) + " / " + gpa(x.wp, x.gc) + " w</td></tr>"; }
+    if (y >= 9) { var x = res.years[y]; h += "<tr class=tot><td colspan=2>Year credits " + cr(x.earned) + "</td><td colspan=2>GPA " + gpa(x.up, x.gc) + " (weighted " + gpa(x.wp, x.gc) + ")</td></tr>"; }
     h += "</table></div>";
   });
   h += "</div>";
