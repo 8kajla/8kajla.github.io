@@ -4,36 +4,89 @@
 <meta name="p:domain_verify" content="dd30b801e8b9c16eb6e497b9d6d3546a"/>
 <link rel="alternate" type="application/rss+xml" title="Homeschool Records Studio" href="https://8kajla.github.io/feed.xml">
 <style>
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-color:#1D2733;background:#FBF7EE}a{color:#1F3A5F}header{background:#1F3A5F;color:#fff;padding:14px 20px}
-header a{color:#fff;text-decoration:none;font-weight:700}header span{color:#C8963E}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px}header nav a{margin-right:16px;text-decoration:underline}
-main{max-width:900px;margin:0 auto;padding:20px}h1,h2,h3{font-family:Georgia,serif;color:#1F3A5F;line-height:1.25}
-h1{font-size:2rem;margin:.4em 0}.lead{font-size:1.1rem}.card{background:#fff;border:1px solid #e6dcc6;
-border-radius:10px;padding:18px;margin:18px 0}.gold{border-top:4px solid #C8963E}
-.btn{display:inline-block;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;
-font-weight:700;border:0;cursor:pointer;font-size:1rem;margin:4px 6px 4px 0}.btn.alt{background:#C8963E;color:#1D2733}
-.btn.ghost{background:#fff;color:#1F3A5F;border:1px solid #1F3A5F}
-.row{display:grid;grid-template-columns:80px 1fr 130px 70px 90px 32px;gap:6px;margin:6px 0;align-items:center}
-.row input,.row select,.bonus input{width:100%;padding:7px;border:1px solid #bdb3a0;border-radius:6px;font-size:16px;background:#fffdf7}
-.row .st{grid-column:1/-1;font-size:.85rem;margin-top:-4px;color:#4a5563}.row .st.w{color:#a33}
-.hdr{font-weight:700;font-size:.8rem;color:#4a5563}.x{background:none;border:0;font-size:1.2rem;cursor:pointer;color:#a33}
-.big{display:flex;gap:12px;flex-wrap:wrap}.big div{flex:1;min-width:150px;background:#1F3A5F;color:#fff;
-border-radius:10px;padding:14px;text-align:center}.big b{display:block;font-size:2.2rem;color:#C8963E}
-table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid #e6dcc6;padding:6px;text-align:center}
-th{background:#1F3A5F;color:#fff}.bonus{display:flex;gap:10px;flex-wrap:wrap}.bonus label{flex:1;min-width:120px;font-size:.9rem}
-.pin{max-width:100%;width:340px;display:block;margin:10px auto;border-radius:8px}
-footer{text-align:center;font-size:.85rem;color:#4a5563;padding:30px 20px}
-ul.arts li{margin:6px 0}
-@media(max-width:640px){.row{grid-template-columns:1fr 1fr;padding:8px;background:#fff;border:1px solid #e6dcc6;border-radius:8px}
-.row .t{grid-column:1/-1}.hdr{display:none}h1{font-size:1.6rem}}
+:root{--navy:#16325c;--navy2:#0f2444;--gold:#d9a441;--ink:#0f172a;--muted:#5b6474;--line:#e6e8ee;--soft:#f6f7fb;--warm:#fff8ec}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;font:17px/1.65 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--navy);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3{color:var(--ink);line-height:1.2;letter-spacing:-.02em;font-weight:750}
+h1{font-size:clamp(1.9rem,3.6vw,2.7rem);margin:.3em 0 .35em}h2{font-size:1.45rem;margin:1.6em 0 .5em}h3{font-size:1.1rem}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ink);font-size:1.02rem;white-space:nowrap}
+.brand:hover{text-decoration:none}.brand i{width:34px;height:34px;border-radius:9px;background:var(--navy);display:grid;place-items:center;
+color:#fff;font-style:normal;font-size:.8rem;letter-spacing:.02em;box-shadow:inset 0 -3px 0 var(--gold)}
+.brand span{color:var(--muted);font-weight:600}
+.top nav{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:#334155;font-weight:550;font-size:.93rem;padding:8px 11px;border-radius:8px;white-space:nowrap}
+.top nav a:hover{background:var(--soft);text-decoration:none}
+.top .cta{background:var(--navy);color:#fff;font-weight:650;font-size:.9rem;padding:9px 15px;border-radius:10px;white-space:nowrap}
+.top .cta:hover{background:var(--navy2);text-decoration:none}
+/* layout */
+main{max-width:1040px;margin:0 auto;padding:28px 20px 40px}
+article{max-width:740px;margin:0 auto}article p,article li{color:#1e293b}article h2{margin-top:1.8em}
+.crumb{font-size:.9rem;color:var(--muted)}.crumb a{color:var(--muted)}
+.meta{font-size:.9rem;color:var(--muted);margin:-.2em 0 1.4em}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--warm),#fff);border-bottom:1px solid var(--line)}
+.hero .in{max-width:1040px;margin:0 auto;padding:56px 20px 44px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9a6b12;
+background:#fdf0d5;padding:5px 10px;border-radius:999px}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.2rem);margin:.45em 0 .3em}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.9rem;color:var(--muted)}.trust b{color:var(--ink)}
+.mock{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -20px rgba(15,36,68,.35);padding:18px}
+.mock .r{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--line);font-size:.92rem}
+.mock .r:last-child{border:0}.mock .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.mock .g div{background:var(--soft);border-radius:10px;padding:10px;font-size:.78rem;color:var(--muted)}.mock .g b{display:block;font-size:1.5rem;color:var(--navy)}
+/* cards & grids */
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:20px 0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h2:first-child,.card h3:first-child{margin-top:0}
+.gold{background:var(--warm);border-color:#f1dfb8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin:18px 0}
+.tile{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink);transition:.15s}
+.tile:hover{border-color:#c9d3e6;box-shadow:0 10px 30px -18px rgba(15,36,68,.5);transform:translateY(-2px);text-decoration:none}
+.tile b{display:block;font-size:1.02rem;margin:8px 0 4px}.tile span{font-size:.9rem;color:var(--muted)}
+.tile .ic{width:36px;height:36px;border-radius:10px;background:#eaf0fb;display:grid;place-items:center;font-size:1.1rem}
+ul.arts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+ul.arts li a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--ink);font-weight:550;font-size:.95rem}
+ul.arts li a:hover{background:var(--soft);text-decoration:none}
+/* buttons & forms */
+.btn{display:inline-block;background:var(--navy);color:#fff;padding:11px 18px;border-radius:11px;font-weight:650;border:1px solid var(--navy);
+cursor:pointer;font-size:.98rem;margin:4px 8px 4px 0;font-family:inherit;line-height:1.2}.btn:hover{background:var(--navy2);text-decoration:none}
+.btn.alt{background:#fff;color:var(--navy);border-color:#cfd6e3}.btn.alt:hover{background:var(--soft)}
+.btn.ghost{background:#fff;color:#334155;border-color:var(--line)}.btn.ghost:hover{background:var(--soft)}
+input,select,textarea{font-family:inherit}
+.row{display:grid;grid-template-columns:96px 1fr 140px 76px 96px 34px;gap:8px;margin:6px 0;align-items:center}
+.row input,.row select,.bonus input,.card input,.card select,.card textarea{width:100%;padding:9px 10px;border:1px solid #d5dae4;border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+.row input:focus,.row select:focus,.card input:focus,.card select:focus,.card textarea:focus{outline:2px solid #bcd0f5;border-color:#7d9ad0}
+.row .st{grid-column:1/-1;font-size:.82rem;margin-top:-2px;color:var(--muted)}.row .st.w{color:#b42318}
+.hdr{font-weight:650;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.x{background:none;border:0;font-size:1.25rem;cursor:pointer;color:#98a2b3}.x:hover{color:#b42318}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.big div{background:var(--navy);color:#cbd5e1;border-radius:14px;padding:16px;font-size:.85rem;font-weight:600}
+.big b{display:block;font-size:2.1rem;color:#fff;letter-spacing:-.02em;margin-top:2px}
+table{border-collapse:collapse;width:100%;font-size:.94rem;margin:12px 0}th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left}
+th{background:var(--soft);color:#334155;font-weight:650;font-size:.85rem}
+.bonus{display:flex;gap:12px;flex-wrap:wrap}.bonus label{flex:1;min-width:130px;font-size:.88rem;color:var(--muted)}
+details summary{cursor:pointer;font-weight:600;color:var(--navy)}
+.save{display:flex;gap:18px;align-items:center}.save img.pin{width:120px;border-radius:10px;flex:none}
+/* footer */
+.foot{background:var(--navy2);color:#c3cede;margin-top:40px}.foot .in{max-width:1040px;margin:0 auto;padding:44px 20px 26px;
+display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:28px}.foot h4{color:#fff;margin:0 0 10px;font-size:.95rem}
+.foot a{color:#c3cede;display:block;font-size:.9rem;margin:5px 0}.foot a:hover{color:#fff}
+.foot small{display:block;max-width:1040px;margin:0 auto;padding:0 20px 28px;font-size:.8rem;color:#8b9ab1}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding:36px 20px}.mock{display:none}.foot .in{grid-template-columns:1fr 1fr}.top .cta{display:none}}
+@media(max-width:640px){.row{grid-template-columns:1fr 1fr;padding:10px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.row .t{grid-column:1/-1}.hdr{display:none}main{padding:20px 16px}.card{padding:18px}table{display:block;overflow-x:auto}.brand span{display:none}.top .in{gap:10px;padding:10px 14px}.hero h1{font-size:2rem}.save{flex-direction:column;align-items:flex-start}}
 </style></head><body>
-<header><a href="https://8kajla.github.io/">Homeschool Records <span>Studio</span></a>
-<nav><a href="https://8kajla.github.io/">GPA calculator</a><a href="https://8kajla.github.io/homeschool-transcript-maker/">Transcript maker</a><a href="https://8kajla.github.io/homeschool-credit-calculator/">Credit calculator</a><a href="https://8kajla.github.io/homeschool-course-description-generator/">Course descriptions</a><a href="https://8kajla.github.io/free-printables/">Free printables</a><a href="https://8kajla.github.io/products/">Products</a></nav></header>
-<main><article><p><a href="https://8kajla.github.io/">← Free GPA calculator</a></p>
+<header class="top"><div class="in"><a class="brand" href="https://8kajla.github.io/"><i>HR</i>Homeschool Records <span>Studio</span></a>
+<nav><a href="https://8kajla.github.io/#tools">Free tools</a><a href="https://8kajla.github.io/homeschool-transcript-maker/">Transcript maker</a><a href="https://8kajla.github.io/free-printables/">Printables</a><a href="https://8kajla.github.io/#guides">Guides</a><a href="https://8kajla.github.io/products/">Products</a></nav>
+<a class="cta" href="https://kajlad.gumroad.com/l/homeschool-records">Records System</a></div></header>
+<main><article><p class="crumb"><a href="https://8kajla.github.io/">Home</a> › <a href="https://8kajla.github.io/#guides">Guides</a></p>
 <h1>When Can a Homeschool Course Be Labeled Honors?</h1><p class="lead">A practical way to decide whether a homeschool high school course deserves an honors label, how to document it, and how much the label really matters when colleges recalculate GPA.</p>
-<img class="pin" src="https://8kajla.github.io/pins/homeschool-honors-course-label.png" width="1000" height="1500" alt="When Is a Homeschool Course Honors?"
- data-pin-media="https://8kajla.github.io/pins/homeschool-honors-course-label.png" data-pin-description="When Can a Homeschool Course Be Labeled Honors?: A practical way to decide whether a homeschool high school course deserves an honors label, how to document it, and how much the label really matters when colleges recalculate GPA." loading="lazy">
+<p class="meta">December 13, 2026 · 2 min read · Homeschool Records Studio</p>
 <p>Homeschool parents argue about this every year. Is biology with twenty labs "honors"? Is a course honors because the student worked hard? There is no national rule, so the label means only what you can show. Decide your criteria before the course starts, apply them the same way every time, and explain them.</p>
 <h2>A simple test</h2>
 <p>Call a course honors only if it clearly goes beyond a typical high school course in the same subject. Signs of that:</p>
@@ -45,7 +98,10 @@ ul.arts li{margin:6px 0}
 <p>Less than many parents expect. Many colleges recalculate GPA on their own scale, often from core academic courses only, and some drop the honors bonus entirely. Admissions readers still see the course title and the description, so the label and the evidence behind it can show rigor even when the bonus disappears.</p>
 <p>That is why it helps to report both an unweighted and a weighted GPA, and to state your bonus rule. See <a href="https://8kajla.github.io/articles/weighted-vs-unweighted-homeschool-gpa/">weighted vs. unweighted GPA</a>. The free <a href="https://8kajla.github.io/">GPA calculator</a> also shows a core GPA estimate, the kind of figure many colleges calculate.</p>
 <h2>Tools</h2>
-<ul><li><a href="https://8kajla.github.io/homeschool-course-description-generator/">Course description generator</a> (free)</li><li><a href="https://kajlad.gumroad.com/l/homeschool-records">4-Year Homeschool High School Records System</a> ($29): set your own honors and advanced bonus and see both GPAs</li></ul></article>
+<ul><li><a href="https://8kajla.github.io/homeschool-course-description-generator/">Course description generator</a> (free)</li><li><a href="https://kajlad.gumroad.com/l/homeschool-records">4-Year Homeschool High School Records System</a> ($29): set your own honors and advanced bonus and see both GPAs</li></ul>
+<div class="card save"><img class="pin" src="https://8kajla.github.io/pins/homeschool-honors-course-label.png" width="1000" height="1500" alt="When Is a Homeschool Course Honors?"
+ data-pin-media="https://8kajla.github.io/pins/homeschool-honors-course-label.png" data-pin-description="When Can a Homeschool Course Be Labeled Honors?: A practical way to decide whether a homeschool high school course deserves an honors label, how to document it, and how much the label really matters when colleges recalculate GPA." loading="lazy"><div><b>Save this guide for later</b>
+<p style="margin:.3em 0 0;color:var(--muted);font-size:.92rem">Pin it to your homeschool board so it is there when you build the transcript.</p></div></div></article>
 <section class="card gold"><h2>Free tools</h2>
 <p>All free, in your browser, no sign-up: <a href="https://8kajla.github.io/">Homeschool GPA Calculator</a> · <a href="https://8kajla.github.io/homeschool-transcript-maker/">Homeschool Transcript Maker</a> · <a href="https://8kajla.github.io/homeschool-credit-calculator/">Homeschool Credit Calculator</a> · <a href="https://8kajla.github.io/homeschool-course-description-generator/">Homeschool Course Description Generator</a> · <a href="https://8kajla.github.io/homeschool-graduation-credit-checker/">Homeschool Graduation Credit Checker</a>. Prefer a file? Get the <a href="https://kajlad.gumroad.com/l/free-gpa-calculator">free GPA spreadsheet</a>.</p>
 <a class="btn" href="https://8kajla.github.io/homeschool-transcript-maker/">Make a transcript</a> <a class="btn alt" href="https://8kajla.github.io/">Open the GPA calculator</a>
@@ -55,7 +111,10 @@ ul.arts li{margin:6px 0}
 <p>Short, practical notes on GPAs, credits and transcripts for homeschool high school. Unsubscribe any time.</p>
 <script async data-uid="f6213f2023" src="https://deepak-76.kit.com/f6213f2023/index.js"></script></section>
 <section><h2>More guides</h2><ul class="arts"><li><a href="https://8kajla.github.io/articles/homeschool-graduation-requirements-texas/">Homeschool Graduation Requirements in Texas (High School)</a></li><li><a href="https://8kajla.github.io/articles/homeschool-graduation-requirements-florida/">Homeschool Graduation Requirements in Florida (Home Education Program)</a></li><li><a href="https://8kajla.github.io/articles/homeschool-graduation-requirements-north-carolina/">Homeschool Graduation Requirements in North Carolina</a></li><li><a href="https://8kajla.github.io/articles/pass-fail-courses-homeschool-transcript/">Pass/Fail Courses on a Homeschool Transcript</a></li><li><a href="https://8kajla.github.io/articles/homeschool-graduation-requirements-ohio/">Homeschool Graduation Requirements in Ohio</a></li><li><a href="https://8kajla.github.io/articles/common-app-homeschool-parent-counselor/">&quot;Common App for Homeschoolers: What the Parent-Counselor Submits&quot;</a></li><li><a href="https://8kajla.github.io/articles/eighth-grade-high-school-credit-homeschool/">Counting 8th Grade Courses for High School Credit (Homeschool)</a></li><li><a href="https://8kajla.github.io/articles/homeschool-graduation-requirements-pennsylvania/">Homeschool Graduation Requirements in Pennsylvania</a></li><li><a href="https://8kajla.github.io/articles/do-colleges-accept-homeschool-transcripts/">Do Colleges Accept Homeschool Transcripts? How to Make Yours Credible</a></li><li><a href="https://8kajla.github.io/articles/making-a-homeschool-transcript-late/">Making a Homeschool Transcript Late (Retroactive Grades and Credits)</a></li><li><a href="https://8kajla.github.io/articles/ai-statement-homeschool-school-profile/">Should Your Homeschool School Profile Mention AI? (With Sample Wording)</a></li><li><a href="https://8kajla.github.io/articles/homeschool-mid-year-transcript/">Sending a Mid-Year Homeschool Transcript (Senior Year Grades)</a></li><li><a href="https://8kajla.github.io/articles/homeschool-transcript-spreadsheet-vs-app/">&quot;Homeschool Transcript: Spreadsheet vs. App vs. Free Template&quot;</a></li><li><a href="https://8kajla.github.io/articles/homeschool-transcript-example/">Homeschool Transcript Example: A Complete 4-Year Sample</a></li><li><a href="https://8kajla.github.io/articles/homeschool-high-school-english-courses/">Homeschool High School English: Courses and Credits for Grades 9-12</a></li><li><a href="https://8kajla.github.io/articles/homeschool-gpa-vs-public-school-gpa/">Homeschool GPA vs. Public School GPA: What Is the Same and What Differs</a></li><li><a href="https://8kajla.github.io/articles/how-to-keep-homeschool-attendance-records/">How to Keep Homeschool Attendance Records in High School</a></li><li><a href="https://8kajla.github.io/articles/how-to-track-volunteer-hours-high-school/">How to Track Volunteer Hours in High School (Homeschool Guide)</a></li><li><a href="https://8kajla.github.io/articles/how-to-keep-a-homeschool-reading-list-for-college/">How to Keep a Homeschool Reading List for College Applications</a></li><li><a href="https://8kajla.github.io/articles/do-homeschoolers-have-a-gpa/">Do Homeschoolers Have a GPA? How It Works and Who Calculates It</a></li><li><a href="https://8kajla.github.io/articles/how-to-write-homeschool-course-descriptions/">How to Write a Course Description for Homeschool (Sample + Template)</a></li><li><a href="https://8kajla.github.io/articles/homeschool-high-school-record-keeping-checklist/">Homeschool High School Record Keeping: A Simple Checklist</a></li><li><a href="https://8kajla.github.io/articles/how-to-award-homeschool-high-school-credit/">How to Award Homeschool High School Credit (Hours vs. Textbook)</a></li><li><a href="https://8kajla.github.io/articles/what-to-put-on-a-homeschool-transcript/">What to Put on a Homeschool High School Transcript</a></li><li><a href="https://8kajla.github.io/articles/homeschool-high-school-4-year-plan/">How to Make a Homeschool High School 4-Year Plan (With an Example)</a></li><li><a href="https://8kajla.github.io/articles/how-many-credits-to-graduate-homeschool/">How Many Credits Does a Homeschooler Need to Graduate High School?</a></li><li><a href="https://8kajla.github.io/articles/how-to-calculate-homeschool-gpa/">How to Calculate a Homeschool High School GPA (Weighted and Unweighted)</a></li><li><a href="https://8kajla.github.io/articles/how-to-grade-homeschool-high-school-courses/">How to Grade Homeschool High School Courses (With a Grade Example)</a></li><li><a href="https://8kajla.github.io/articles/dual-enrollment-homeschool-transcript/">Dual Enrollment on a Homeschool Transcript: Credits and GPA</a></li><li><a href="https://8kajla.github.io/articles/weighted-vs-unweighted-homeschool-gpa/">Weighted vs. Unweighted GPA: Choosing a Homeschool Bonus Policy</a></li><li><a href="https://8kajla.github.io/articles/pass-fail-in-progress-failing-grades-gpa/">Homeschool GPA Edge Cases: Retakes, Mid-Year and Pass/Fail Grades</a></li></ul></section></main>
-<footer>Homeschool Records Studio · Tools and guides for homeschool high school records.<br>
-Calculations are a planning aid; families and the schools they apply to decide how GPAs are reported.<br>
-<a href="https://8kajla.github.io/">GPA calculator</a> · <a href="https://8kajla.github.io/products/">Products</a> · <a href="https://8kajla.github.io/feed.xml">RSS</a></footer>
+<footer class="foot"><div class="in"><div><a class="brand" href="https://8kajla.github.io/" style="color:#fff"><i>HR</i>Homeschool Records Studio</a>
+<p style="font-size:.9rem;margin-top:12px">Free tools, printables and guides for homeschool high school records: GPA, credits, transcripts and course descriptions.</p></div>
+<div><h4>Free tools</h4><a href="https://8kajla.github.io/">GPA Calculator</a><a href="https://8kajla.github.io/homeschool-transcript-maker/">Transcript Maker</a><a href="https://8kajla.github.io/homeschool-credit-calculator/">Credit Calculator</a><a href="https://8kajla.github.io/homeschool-course-description-generator/">Course Description Generator</a><a href="https://8kajla.github.io/homeschool-graduation-credit-checker/">Graduation Credit Checker</a></div>
+<div><h4>Free printables</h4><a href="https://8kajla.github.io/free-printables/">All printables</a><a href="https://8kajla.github.io/free-homeschool-transcript-template/">Transcript template</a><a href="https://8kajla.github.io/free-homeschool-college-application-checklist/">College application checklist</a><a href="https://8kajla.github.io/free-homeschool-course-description-examples/">Course description examples</a></div>
+<div><h4>Products</h4><a href="https://kajlad.gumroad.com/l/homeschool-records">Records System ($29)</a><a href="https://kajlad.gumroad.com/l/course-descriptions">Course Description Pack ($14)</a><a href="https://kajlad.gumroad.com/l/counselor-packet">Counselor Packet ($19)</a><a href="https://8kajla.github.io/products/">All products</a><a href="https://8kajla.github.io/feed.xml">RSS</a></div></div>
+<small>© Homeschool Records Studio. Calculations are a planning aid; families and the schools they apply to decide how GPAs are reported. Not legal or admissions advice.</small></footer>
 </body></html>
